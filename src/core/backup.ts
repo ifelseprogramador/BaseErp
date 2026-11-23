@@ -1,5 +1,5 @@
 import "server-only";
-import { and, desc, eq, getTableColumns, inArray, type Table } from "drizzle-orm";
+import { and, desc, eq, getTableColumns, inArray, sql, type Table } from "drizzle-orm";
 import type { Database } from "@/core/db";
 import { organizations } from "@/db/schema/tenancy";
 import { organizationBackupSettings, organizationBackups } from "@/db/schema/backup";
@@ -347,6 +347,8 @@ export async function saveAutomaticBackup(
 export interface OrgBackupSummary {
   id: string;
   createdAt: Date;
+  /** Tamanho aproximado do arquivo, em bytes. */
+  sizeBytes: number;
 }
 
 export async function listAutomaticBackups(
@@ -354,7 +356,12 @@ export async function listAutomaticBackups(
   organizationId: string,
 ): Promise<OrgBackupSummary[]> {
   return db
-    .select({ id: organizationBackups.id, createdAt: organizationBackups.createdAt })
+    .select({
+      id: organizationBackups.id,
+      createdAt: organizationBackups.createdAt,
+      // Só o tamanho: o conteúdo (grande) não sai do banco para montar a lista.
+      sizeBytes: sql<number>`octet_length(${organizationBackups.data}::text)`.mapWith(Number),
+    })
     .from(organizationBackups)
     .where(eq(organizationBackups.organizationId, organizationId))
     .orderBy(desc(organizationBackups.createdAt));
