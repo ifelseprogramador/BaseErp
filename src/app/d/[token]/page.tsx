@@ -5,10 +5,26 @@ import { SHARE_KIND_LABELS } from "@/core/share/document";
 
 // Página pública (sem login): nunca indexar nem guardar em cache.
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
-  robots: { index: false, follow: false },
-  referrer: "no-referrer",
-};
+
+/**
+ * Título do preview (WhatsApp etc.) = empresa que enviou, não a plataforma.
+ * A imagem vem de `opengraph-image.tsx` (logo do cliente).
+ */
+export async function generateMetadata({ params }: PageProps<"/d/[token]">): Promise<Metadata> {
+  const { token } = await params;
+  const found = await getPublicSharedDocument(token);
+  const base: Metadata = { robots: { index: false, follow: false }, referrer: "no-referrer" };
+  if (!found) return base;
+  const { doc } = found;
+  const title = `${SHARE_KIND_LABELS[doc.kind]}${doc.number ? ` nº ${doc.number}` : ""} — ${doc.issuerName}`;
+  return {
+    ...base,
+    title,
+    description: doc.title,
+    openGraph: { title, description: doc.title, siteName: doc.issuerName },
+    twitter: { title, description: doc.title },
+  };
+}
 
 export default async function SharedDocumentPage({ params }: PageProps<"/d/[token]">) {
   const { token } = await params;
