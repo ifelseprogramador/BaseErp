@@ -11,6 +11,10 @@ export const PANEL_MIN_HEIGHT = 220;
 
 type Corner = "tl" | "br";
 
+/** O que NÃO inicia o arrasto: controles, campos, alças e o que for marcado. */
+const NO_DRAG_SELECTOR =
+  "button, a, input, textarea, select, label, [contenteditable='true'], [data-no-drag], [data-resize-handle]";
+
 interface Box {
   x: number;
   y: number;
@@ -123,7 +127,10 @@ export function DraggablePanel({
 
   function handlePointerDown(e: React.PointerEvent<HTMLDivElement>) {
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    if ((e.target as HTMLElement).closest("[data-no-drag]")) return;
+    if ((e.target as HTMLElement).closest(NO_DRAG_SELECTOR)) return;
+    // Sem isto o navegador começa a selecionar texto da página ao arrastar por
+    // uma área que não é a barra de título.
+    e.preventDefault();
     const start = currentBox();
     grab.current = { dx: e.clientX - start.x, dy: e.clientY - start.y };
     e.currentTarget.setPointerCapture?.(e.pointerId);
@@ -204,17 +211,25 @@ export function DraggablePanel({
   }
 
   return (
-    <div ref={ref} className={cn(className)} style={style}>
+    // A caixa INTEIRA é a área de arrasto (não só a barra de título): clicar em
+    // qualquer parte que não seja controle/campo/texto de mensagem e arrastar a
+    // move. `pointer-events-auto` mantém a caixa viva mesmo com um diálogo
+    // modal aberto na página (que desliga os eventos do resto do documento).
+    <div
+      ref={ref}
+      className={cn(className, "pointer-events-auto cursor-grab active:cursor-grabbing")}
+      style={style}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerUp}
+    >
       <div
         role="group"
         tabIndex={0}
         aria-label="Barra da conversa. Arraste para mover, ou use as setas do teclado."
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
         onKeyDown={handleKeyDown}
-        className="flex cursor-grab touch-none items-center gap-1 select-none active:cursor-grabbing"
+        className="flex touch-none items-center gap-1 select-none"
       >
         <GripHorizontal className="text-muted-foreground h-4 w-4 shrink-0" aria-hidden />
         <div className="min-w-0 flex-1">{header}</div>

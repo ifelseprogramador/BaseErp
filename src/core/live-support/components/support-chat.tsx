@@ -133,8 +133,9 @@ export function SupportChat({
                   {mine ? "Você" : otherLabel}
                 </span>
                 <span
+                  data-no-drag
                   className={cn(
-                    "max-w-[85%] rounded-lg px-2.5 py-1.5 break-words whitespace-pre-wrap",
+                    "max-w-[85%] cursor-text rounded-lg px-2.5 py-1.5 break-words whitespace-pre-wrap",
                     mine ? "bg-primary text-primary-foreground" : "bg-background border",
                   )}
                 >

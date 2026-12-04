@@ -29,7 +29,7 @@ export function Hint({
       >
         <Info className={grande ? "h-5 w-5" : "h-3.5 w-3.5"} />
       </TooltipTrigger>
-      <TooltipContent>{children}</TooltipContent>
+      <TooltipContent className="max-w-sm whitespace-pre-line">{children}</TooltipContent>
     </Tooltip>
   );
 }
