@@ -1,3 +1,4 @@
+import { ExpandableText } from "@/components/expandable-text";
 import { notFound } from "next/navigation";
 import { BackButton } from "@/components/back-button";
 import { Badge } from "@/components/ui/badge";
@@ -62,7 +63,9 @@ export default async function AdminOrganizationDetailPage({
           <BackButton href="/admin" />
           <div className="min-w-0">
             <div className="flex items-center gap-1">
-              <h1 className="truncate text-2xl font-semibold tracking-tight">{org.name}</h1>
+              <h1 className="min-w-0 text-2xl font-semibold tracking-tight">
+                <ExpandableText>{org.name}</ExpandableText>
+              </h1>
               <OrganizationNameForm currentName={org.name} action={updateNameWithId} />
             </div>
             <div className="mt-1 flex flex-wrap gap-2">
@@ -138,8 +141,10 @@ export default async function AdminOrganizationDetailPage({
                   {/* m.name já resolve pra display_name (Perfil), senão
                         e-mail, senão o próprio UID (core/user-lookup.ts)
                         — nunca precisa repetir o e-mail aqui embaixo. */}
-                  <p className="truncate">{m.name}</p>
-                  <p className="text-muted-foreground truncate font-mono text-xs">{m.userId}</p>
+                  <ExpandableText as="p">{m.name}</ExpandableText>
+                  <ExpandableText as="p" className="text-muted-foreground font-mono text-xs">
+                    {m.userId}
+                  </ExpandableText>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="outline">{m.role === "owner" ? "Dono" : "Equipe"}</Badge>

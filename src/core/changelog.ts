@@ -24,6 +24,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "0.19.1",
+    date: "2026-12-04",
+    changes: [
+      {
+        type: "correcao",
+        text: "Em telas pequenas (celular), o topo do sistema, o painel do administrador e a faixa do modo suporte não ficam apertados nem com informações sobrepostas. Nomes e textos cortados com reticências (…) agora mostram o texto completo ao clicar neles.",
+      },
+    ],
+  },
+  {
     version: "0.19.0",
     date: "2026-12-04",
     changes: [

@@ -115,10 +115,13 @@ export function AuditLogCard({
       ) : (
         <ul className="flex max-h-80 flex-col gap-3 overflow-y-auto pr-1 text-sm">
           {entries.map((entry) => (
-            <li key={entry.id} className="flex items-start justify-between gap-4">
+            <li
+              key={entry.id}
+              className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4"
+            >
               <div className="min-w-0">
                 <p className="font-medium">{ACTION_LABELS[entry.action] ?? entry.action}</p>
-                <p className="text-muted-foreground truncate text-xs">
+                <p className="text-muted-foreground text-xs break-all">
                   {entry.actorName}
                   {entry.actorName !== entry.actorUserId && (
                     <span className="font-mono"> · {entry.actorUserId}</span>

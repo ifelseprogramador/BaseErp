@@ -51,12 +51,12 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           suporte" dos usuários enxerga que há alguém online. */}
       <AdminPresenceBeacon />
       <UnsavedChangesGuard />
-      <header className="flex items-center justify-between border-b bg-zinc-950 px-4 py-3 text-zinc-50">
-        <Link href="/admin" className="flex items-center gap-2 hover:text-zinc-300">
-          <ShieldAlert className="h-5 w-5" />
-          <span className="font-semibold">BaseERP — Administração da plataforma</span>
+      <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b bg-zinc-950 px-3 py-3 text-zinc-50 sm:px-4">
+        <Link href="/admin" className="flex min-w-0 items-center gap-2 hover:text-zinc-300">
+          <ShieldAlert className="h-5 w-5 shrink-0" />
+          <span className="truncate font-semibold">BaseERP — Administração da plataforma</span>
         </Link>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-1 sm:gap-3">
           <VersionBadge className="text-zinc-400 hover:bg-zinc-800 hover:text-zinc-50" />
           {/* Botões (não links soltos de texto) pra ficar claro que são
               ações/destinos — "Notificações" com borda por ser a área do
@@ -70,7 +70,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             className="border-zinc-700 bg-zinc-900 text-zinc-100 hover:border-zinc-500 hover:bg-zinc-800 hover:text-zinc-50"
           >
             <Megaphone className="h-4 w-4" />
-            Notificações
+            <span className="hidden sm:inline">Notificações</span>
           </Button>
           <Button
             variant="ghost"
@@ -80,7 +80,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             className="text-zinc-300 hover:bg-zinc-800 hover:text-zinc-50"
           >
             <ArrowLeftRight className="h-4 w-4" />
-            Voltar ao app
+            <span className="hidden sm:inline">Voltar ao app</span>
           </Button>
           <SupportNotificationBell initialRequests={pendingRequests} />
           <form action={logout}>
@@ -96,7 +96,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           </form>
         </div>
       </header>
-      <main className="flex-1 bg-zinc-50 p-4 md:p-6 dark:bg-zinc-900">{children}</main>
+      <main className="min-w-0 flex-1 bg-zinc-50 p-3 sm:p-4 md:p-6 dark:bg-zinc-900">
+        {children}
+      </main>
     </div>
   );
 }

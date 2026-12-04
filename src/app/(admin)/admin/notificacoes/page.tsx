@@ -24,15 +24,15 @@ export default async function AdminNotificationsPage() {
 
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-6">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           <BackButton href="/admin" />
           <div className="bg-accent text-accent-foreground rounded-lg p-2">
             <Bell className="h-5 w-5" />
           </div>
           <h1 className="text-2xl font-semibold tracking-tight">Notificações</h1>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {notifications.length > 0 && (
             <ConfirmDeleteButton
               title="Apagar todas as notificações"

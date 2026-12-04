@@ -29,6 +29,7 @@ import { OrgBrandingStyle } from "@/components/org-branding-style";
 import { UnsavedChangesGuard } from "@/components/unsaved-changes-guard";
 import { BrandIcon } from "@/components/brand-icon";
 import { BRAND } from "@/core/brand";
+import { ExpandableText } from "@/components/expandable-text";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -98,11 +99,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <div className="group/ui flex min-h-screen flex-1 flex-col" data-ui-mode={uiMode}>
       <OrgBrandingStyle primaryColor={org.primaryColor} sidebarColor={org.sidebarColor} />
       {org.impersonating && (
-        <div className="flex items-center justify-between bg-amber-500 px-4 py-2 text-sm font-medium text-amber-950 print:hidden">
-          <span className="flex items-center gap-2">
-            <Headset className="h-4 w-4" />
-            Modo suporte: agindo como <strong>{org.organizationName}</strong>
-            {org.organizationStatus === "blocked" && " (organização bloqueada)"}
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 bg-amber-500 px-3 py-2 text-sm font-medium text-amber-950 sm:px-4 print:hidden">
+          <span className="flex min-w-0 items-start gap-2 [overflow-wrap:anywhere]">
+            <Headset className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>
+              Modo suporte: agindo como <strong>{org.organizationName}</strong>
+              {org.organizationStatus === "blocked" && " (organização bloqueada)"}
+            </span>
           </span>
           <form action={stopImpersonationWithId}>
             <Button variant="outline" size="sm" type="submit" className="bg-amber-50">
@@ -150,16 +153,16 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         )}
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="flex items-center justify-between border-b px-4 py-3 group-data-[ui-mode=facil]/ui:py-4 print:hidden">
+          <header className="flex items-center justify-between gap-2 border-b px-2 py-3 group-data-[ui-mode=facil]/ui:py-4 sm:px-4 print:hidden">
             {uiMode === "facil" ? (
               <FacilNav modules={modules} isOwner={org.role === "owner"} />
             ) : (
-              <div className="flex items-center gap-2">
+              <div className="flex min-w-0 items-center gap-1 sm:gap-2">
                 <MobileNav modules={modules} isOwner={org.role === "owner"} />
-                <span className="text-sm font-medium">{displayName}</span>
+                <ExpandableText className="text-sm font-medium">{displayName}</ExpandableText>
               </div>
             )}
-            <div className="flex items-center gap-3">
+            <div className="flex shrink-0 items-center gap-0.5 sm:gap-3">
               <QuickPrefs uiMode={uiMode} />
               <NotificationBell organizationId={org.organizationId} initialItems={notifications} />
               <DropdownMenu>
@@ -167,7 +170,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
                   render={<Button variant="ghost" size="sm" className="gap-2" />}
                 >
                   <User className="h-4 w-4" />
-                  <span className="text-muted-foreground hidden sm:inline">{org.userEmail}</span>
+                  <span className="text-muted-foreground hidden max-w-48 truncate lg:inline">
+                    {org.userEmail}
+                  </span>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                   <DropdownMenuItem render={<Link href="/perfil" />}>
@@ -190,7 +195,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             </div>
           </header>
 
-          <main className="flex-1 p-4 group-data-[ui-mode=facil]/ui:mx-auto group-data-[ui-mode=facil]/ui:w-full group-data-[ui-mode=facil]/ui:max-w-5xl md:p-6 print:p-0">
+          <main className="min-w-0 flex-1 p-3 group-data-[ui-mode=facil]/ui:mx-auto group-data-[ui-mode=facil]/ui:w-full group-data-[ui-mode=facil]/ui:max-w-5xl sm:p-4 md:p-6 print:p-0">
             {backupReminder && (
               <BackupReminder
                 due={isBackupReminderDue(backupReminder, new Date())}

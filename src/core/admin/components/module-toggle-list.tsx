@@ -43,7 +43,7 @@ function ModuleToggleRow({
   }
 
   return (
-    <div className="flex items-center justify-between">
+    <div className="flex items-center justify-between gap-3">
       <Label htmlFor={`module-${m.slug}`}>{m.label}</Label>
       <Switch
         id={`module-${m.slug}`}

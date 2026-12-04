@@ -1,5 +1,6 @@
 "use client";
 
+import { ExpandableText } from "@/components/expandable-text";
 import { useEffect, useState, useTransition } from "react";
 import { ActionLink } from "@/components/action-link";
 import { toast } from "sonner";
@@ -146,8 +147,10 @@ export function SupportInbox({ initialRequests }: { initialRequests: SupportRequ
               className="flex flex-wrap items-center justify-between gap-2 text-sm"
             >
               <div className="min-w-0">
-                <p className="truncate font-medium">{r.userName}</p>
-                <p className="text-muted-foreground flex items-center gap-2 text-xs">
+                <ExpandableText as="p" className="font-medium">
+                  {r.userName}
+                </ExpandableText>
+                <p className="text-muted-foreground flex flex-wrap items-center gap-2 text-xs">
                   <ActionLink href={`/admin/organizacoes/${r.organizationId}`}>
                     {r.organizationName}
                   </ActionLink>
