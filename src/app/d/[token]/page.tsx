@@ -77,11 +77,11 @@ export default async function SharedDocumentPage({ params }: PageProps<"/d/[toke
       {doc.sections.map((s) => (
         <section key={s.heading} className="flex flex-col gap-1.5">
           <h2 className="font-semibold">{s.heading}</h2>
-          <dl className="grid grid-cols-[8rem_1fr] gap-x-3 gap-y-1 text-sm">
+          <dl className="grid grid-cols-1 gap-x-3 gap-y-1 text-sm sm:grid-cols-[8rem_1fr]">
             {s.rows.map((r) => (
               <div key={r.label} className="contents">
-                <dt className="text-muted-foreground">{r.label}</dt>
-                <dd>{r.value}</dd>
+                <dt className="text-muted-foreground mt-1 sm:mt-0">{r.label}</dt>
+                <dd className="break-words">{r.value}</dd>
               </div>
             ))}
           </dl>

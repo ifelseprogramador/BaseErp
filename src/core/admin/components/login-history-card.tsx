@@ -1,5 +1,6 @@
 "use client";
 
+import { ExpandableText } from "@/components/expandable-text";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { Trash2 } from "lucide-react";
@@ -118,11 +119,13 @@ export function LoginHistoryCard({
         <ul className="flex max-h-96 flex-col gap-3 overflow-y-auto pr-1 text-sm">
           {entries.map((entry) => (
             <li key={entry.id} className="flex items-start justify-between gap-3">
-              <div className="min-w-0">
-                <p className="truncate font-medium">{entry.email ?? "(sem e-mail)"}</p>
-                <p className="text-muted-foreground truncate text-xs">
+              <div className="min-w-0 flex-1 break-words">
+                <ExpandableText as="p" className="font-medium">
+                  {entry.email ?? "(sem e-mail)"}
+                </ExpandableText>
+                <ExpandableText as="p" className="text-muted-foreground text-xs">
                   {entry.organizationName ?? "Sem organização"}
-                </p>
+                </ExpandableText>
                 <p className="text-muted-foreground text-xs">
                   {formatExactDateTime(entry.createdAt)} · IP{" "}
                   <span className="font-mono">{entry.ip ?? "desconhecido"}</span>
@@ -132,6 +135,7 @@ export function LoginHistoryCard({
                 </p>
               </div>
               <Button
+                className="shrink-0"
                 variant="ghost"
                 size="icon-sm"
                 aria-label="Apagar registro de acesso"

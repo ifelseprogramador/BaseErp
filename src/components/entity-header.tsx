@@ -1,3 +1,4 @@
+import { ExpandableText } from "@/components/expandable-text";
 import type { ReactNode } from "react";
 
 const CONNECTORS = new Set([
@@ -63,15 +64,12 @@ export function EntityHeader({
           {initialsOf(title)}
         </div>
         <div className="min-w-0 flex-1">
-          <h1
-            title={title}
-            className="line-clamp-2 text-xl leading-tight font-semibold tracking-tight [overflow-wrap:anywhere] sm:text-2xl"
-          >
-            {title}
+          <h1 className="text-xl leading-tight font-semibold tracking-tight sm:text-2xl">
+            <ExpandableText lines={2}>{title}</ExpandableText>
           </h1>
           {subtitle && (
-            <p className="text-muted-foreground mt-0.5 line-clamp-1 text-sm [overflow-wrap:anywhere]">
-              {subtitle}
+            <p className="text-muted-foreground mt-0.5 text-sm">
+              <ExpandableText>{subtitle}</ExpandableText>
             </p>
           )}
           {badges && <div className="mt-2.5 flex flex-wrap items-center gap-1.5">{badges}</div>}

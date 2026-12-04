@@ -29,7 +29,9 @@ export function Hint({
       >
         <Info className={grande ? "h-5 w-5" : "h-3.5 w-3.5"} />
       </TooltipTrigger>
-      <TooltipContent className="max-w-sm whitespace-pre-line">{children}</TooltipContent>
+      <TooltipContent className="block max-w-[min(24rem,calc(100vw-1.5rem))] break-words whitespace-pre-line">
+        {children}
+      </TooltipContent>
     </Tooltip>
   );
 }

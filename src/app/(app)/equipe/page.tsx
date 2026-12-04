@@ -1,3 +1,4 @@
+import { ExpandableText } from "@/components/expandable-text";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Users } from "lucide-react";
@@ -64,12 +65,14 @@ export default async function TeamPage() {
                 }
               >
                 <div className="min-w-0">
-                  <p className="truncate font-medium">
+                  <ExpandableText as="p" className="font-medium">
                     {m.name}
                     {isMe && <span className="text-muted-foreground font-normal"> (você)</span>}
-                  </p>
+                  </ExpandableText>
                   {m.email && m.email !== m.name && (
-                    <p className="text-muted-foreground truncate text-xs">{m.email}</p>
+                    <ExpandableText as="p" className="text-muted-foreground text-xs">
+                      {m.email}
+                    </ExpandableText>
                   )}
                   <div className="mt-1 flex flex-wrap gap-1.5">
                     <Badge variant="outline">{m.role === "owner" ? "Responsável" : "Equipe"}</Badge>
