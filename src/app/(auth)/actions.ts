@@ -8,6 +8,7 @@ import { logger } from "@/core/logger";
 import { IMPERSONATION_COOKIE } from "@/core/impersonation";
 import { isPlatformAdmin } from "@/core/platform-admin";
 import { recordLogin } from "@/core/login-history";
+import { LOGIN_SESSION_COOKIE, loginSessionCookieOptions } from "@/core/login-session";
 
 const loginSchema = z.object({
   email: z.string().trim().min(1, "Informe o e-mail.").email("E-mail inválido."),
@@ -48,7 +49,11 @@ export async function login(_prevState: LoginState, formData: FormData): Promise
   }
 
   log.info("auth.login.sucesso", { userId: data.user?.id });
-  if (data.user) await recordLogin({ id: data.user.id, email: data.user.email });
+  if (data.user) {
+    await recordLogin({ id: data.user.id, email: data.user.email });
+    // Marca a sessão como já registrada: o proxy não grava de novo na primeira tela.
+    (await cookies()).set(LOGIN_SESSION_COOKIE, data.user.id, loginSessionCookieOptions());
+  }
 
   // Dono da plataforma cai direto no painel administrativo, não no app
   // da organização — ele pode não ter (ou não usar) nenhuma organização.

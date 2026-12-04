@@ -24,6 +24,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "0.19.0",
+    date: "2026-12-04",
+    changes: [
+      {
+        type: "novo",
+        text: "Histórico de acessos do painel do dono: agora cada vez que alguém entra no sistema é registrada, inclusive quem reabre o navegador e já estava com a sessão ativa (antes só aparecia quem digitava e-mail e senha).",
+      },
+    ],
+  },
+  {
     version: "0.18.2",
     date: "2026-11-16",
     changes: [

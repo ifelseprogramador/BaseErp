@@ -5,6 +5,7 @@ import { runWithUserContext } from "@/core/db";
 import { logger } from "@/core/logger";
 import { loginEvents, memberships, organizations } from "@/db/schema";
 import { extractClientInfo } from "@/core/login-info";
+import { NEW_SESSION_HEADER } from "@/core/login-session";
 
 /**
  * Registra um login bem-sucedido (quem, quando, IP e localização). Nunca lança:
@@ -29,4 +30,15 @@ export async function recordLogin(user: { id: string; email?: string | null }) {
   } catch (err) {
     logger.error("auth.login.historico_falhou", { err, userId: user.id });
   }
+}
+
+/**
+ * Registra o acesso de quem ENTROU no sistema sem passar pelo formulário de login
+ * (sessão ainda válida num navegador reaberto). Só grava quando o `proxy.ts`
+ * marcou a request como sessão nova; chamado pelos layouts autenticados.
+ */
+export async function recordSessionEntry(user: { id: string; email?: string | null } | null) {
+  if (!user) return;
+  if ((await headers()).get(NEW_SESSION_HEADER) !== "1") return;
+  await recordLogin(user);
 }

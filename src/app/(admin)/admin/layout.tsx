@@ -6,6 +6,7 @@ import { getSession, mustChangePassword } from "@/core/auth";
 import { Button } from "@/components/ui/button";
 import { VersionBadge } from "@/components/version-badge";
 import { logout } from "@/app/(auth)/actions";
+import { recordSessionEntry } from "@/core/login-history";
 import { listPendingUserRequestsForAdmin } from "@/core/live-support/queries";
 import { SupportNotificationBell } from "@/core/admin/components/support-notification-bell";
 import { UnsavedChangesGuard } from "@/components/unsaved-changes-guard";
@@ -13,6 +14,7 @@ import { AdminPresenceBeacon } from "@/core/admin/components/admin-presence-beac
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const user = await getSession();
+  await recordSessionEntry(user);
   if (user && mustChangePassword(user)) {
     redirect("/trocar-senha-obrigatoria");
   }

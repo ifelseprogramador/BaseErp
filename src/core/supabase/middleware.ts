@@ -3,6 +3,12 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { requireEnv } from "@/core/env";
 import { EXTRA_PUBLIC_PATHS } from "./public-paths-extra";
+import {
+  LOGIN_SESSION_COOKIE,
+  NEW_SESSION_HEADER,
+  isNewSession,
+  loginSessionCookieOptions,
+} from "@/core/login-session";
 
 // "/d/" = link público de documento compartilhado com o cliente (core/share).
 // "/api/cron/" = rotas do Vercel Cron (sem sessão de usuário; cada uma exige
@@ -30,8 +36,11 @@ export function isPublicPath(pathname: string): boolean {
  */
 export async function updateSession(
   request: NextRequest,
-  requestHeaders: Headers = request.headers,
+  incomingHeaders: Headers = request.headers,
 ) {
+  // Cópia própria; e nunca confia num `x-nova-sessao` vindo do cliente.
+  const requestHeaders = new Headers(incomingHeaders);
+  requestHeaders.delete(NEW_SESSION_HEADER);
   let response = NextResponse.next({ request: { headers: requestHeaders } });
 
   const supabase = createServerClient(
@@ -71,6 +80,20 @@ export async function updateSession(
 
   if (user && request.nextUrl.pathname === "/login") {
     return NextResponse.redirect(new URL("/", request.url));
+  }
+
+  // Sessão nova no navegador (cookie ausente ou de outra pessoa): marca a request
+  // para o layout gravar o acesso e grava o cookie de sessão para não repetir.
+  if (
+    user &&
+    !publicPath &&
+    isNewSession(request.cookies.get(LOGIN_SESSION_COOKIE)?.value, user.id)
+  ) {
+    requestHeaders.set(NEW_SESSION_HEADER, "1");
+    const marked = NextResponse.next({ request: { headers: requestHeaders } });
+    for (const cookie of response.cookies.getAll()) marked.cookies.set(cookie);
+    marked.cookies.set(LOGIN_SESSION_COOKIE, user.id, loginSessionCookieOptions());
+    return marked;
   }
 
   return response;

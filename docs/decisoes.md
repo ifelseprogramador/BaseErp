@@ -1329,3 +1329,16 @@ sincronização, deixando de receber suas melhorias. Agora o template mantém `P
 Não usa o registro de módulos de propósito: o `proxy.ts` não importa `load-modules`, e o registro só é preenchido quando o
 código dos módulos é carregado; importá-los no proxy traria banco e `server-only` para cada request. Cada rota listada
 continua responsável por se autenticar (token, segredo).
+
+## 2026-12-04 — Histórico de acessos: uma linha por sessão nova, não só por formulário
+
+Antes só `login()` chamava `recordLogin`, então quem voltava com a sessão do Supabase ainda válida
+(navegador reaberto) nunca gerava linha. Agora o `proxy.ts` (`updateSession`) compara o cookie
+`acesso_registrado` (cookie de SESSÃO, sem validade, valor = id da pessoa; `core/login-session.ts`)
+com o usuário: ausente ou de outra pessoa = sessão nova → marca a request com o cabeçalho interno
+`x-nova-sessao: 1` (sempre apagado se vier do cliente) e grava o cookie. Os layouts autenticados
+`(app)` e `(admin)` chamam `recordSessionEntry`, que só grava quando o cabeçalho está presente. O
+cookie é o único jeito de gravar fora de uma action; por isso a decisão fica no proxy e a gravação
+no layout. `login()` também grava o cookie (evita linha dupla na primeira tela). Renovação de token
+e navegação não geram linha; fechar o navegador e voltar, ou trocar de conta, geram. Limitação:
+duas abas abertas ao mesmo tempo antes do cookie voltar ao navegador podem gerar linha duplicada.

@@ -39,9 +39,11 @@ import {
 import { QuickPrefs } from "@/components/layout/quick-prefs";
 import { getCurrentUiMode } from "@/core/profile/current-ui-mode";
 import { logout } from "@/app/(auth)/actions";
+import { recordSessionEntry } from "@/core/login-history";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const user = await getSession();
+  await recordSessionEntry(user);
   if (user && mustChangePassword(user)) {
     redirect("/trocar-senha-obrigatoria");
   }
